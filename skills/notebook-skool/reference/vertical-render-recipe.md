@@ -59,7 +59,7 @@ Encoding:
 
 ## ffmpeg gotcha (Windows)
 
-`subtitles=fontsdir=D:/...` (an absolute Windows path) fails with "No option name near" because Windows drive-letter colon clashes with filter syntax. **Fix**: use relative path `fontsdir=fonts` and pass `cwd=PROJECT_DIR` to subprocess.
+`subtitles=fontsdir=<drive>:/...` (an absolute Windows path) fails with "No option name near" because Windows drive-letter colon clashes with filter syntax. **Fix**: use relative path `fontsdir=fonts` and pass `cwd=PROJECT_DIR` to subprocess.
 
 ## Concat
 
