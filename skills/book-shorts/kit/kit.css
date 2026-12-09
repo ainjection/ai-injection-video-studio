@@ -1,0 +1,10 @@
+/* Book-shorts kit styles. Fonts are loaded by the composition (Fraunces, Nunito). */
+.gs-cap{position:absolute;left:50%;z-index:20;white-space:nowrap;font:900 84px/1 "Nunito",sans-serif;color:#fff;letter-spacing:.01em;
+  -webkit-text-stroke:0;text-shadow:0 6px 0 #12071b,0 0 26px rgba(0,0,0,.85),3px 3px 0 #12071b,-3px 3px 0 #12071b;opacity:0}
+.gs-cap .hl{color:#ffc933}
+.gs-digit{position:absolute;transform:translate(-50%,-50%);font:900 30px/1 "Nunito",sans-serif;font-style:normal;opacity:0}
+/* debug: add class gs-safe-debug to #root to see the zones while authoring (never in a final render) */
+.gs-safe-debug::after{content:"";position:absolute;inset:0;z-index:99;pointer-events:none;
+  background:linear-gradient(rgba(255,0,0,.25),rgba(255,0,0,.25)) 0 0/100% 200px no-repeat,
+             linear-gradient(rgba(255,0,0,.25),rgba(255,0,0,.25)) 0 1536px/100% 384px no-repeat,
+             linear-gradient(rgba(255,0,0,.25),rgba(255,0,0,.25)) 930px 900px/150px 636px no-repeat}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/kit/kit.css">
+<script src="assets/kit/kit.js"></script>
+<style>
+@font-face{font-family:"Fraunces";src:url("assets/fonts/Fraunces.ttf") format("truetype");font-weight:100 900;font-display:block}
+@font-face{font-family:"Nunito";src:url("assets/fonts/Nunito.ttf") format("truetype");font-weight:200 1000;font-display:block}
+:root{--gold:#ffc94d;--pump:#ff7a1a;--pur:#1c0b2b}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--pur)}
+#stage{position:absolute;inset:0;transform-origin:50% 45%}
+.cut{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#vig{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,6,32,.55) 0%,rgba(20,6,32,0) 22%,rgba(20,6,32,0) 62%,rgba(20,6,32,.75) 88%);z-index:2}
+.tt{position:absolute;left:60px;right:60px;text-align:center;font:900 132px/0.95 "Nunito";color:#fff;letter-spacing:.01em;z-index:5;opacity:0;
+  -webkit-text-stroke:10px var(--pur);paint-order:stroke fill;text-shadow:0 12px 0 var(--pur),0 0 60px rgba(255,122,26,.7)}
+#t1{top:230px}#t2{top:400px;color:var(--gold)}
+.gs-cap{z-index:6}
+.gs-cap span.hl{color:var(--gold)}
+#end{position:absolute;inset:0;z-index:8;opacity:0;background:rgba(20,6,32,.72)}
+#cov{position:absolute;left:290px;top:330px;width:500px;height:500px;object-fit:cover;border-radius:24px;border:8px solid #fff;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 90px rgba(255,122,26,.55)}
+#free{position:absolute;left:700px;top:270px;width:190px;height:190px;border-radius:50%;background:var(--pump);border:8px solid var(--gold);display:%%BADGEDISPLAY%%;place-content:center;
+  font:1000 52px/0.9 "Nunito";color:#fff;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.5)}
+#e1{position:absolute;left:60px;right:150px;top:900px;text-align:center;font:900 64px/1.1 "Nunito";color:#fff;-webkit-text-stroke:8px var(--pur);paint-order:stroke fill}
+#e2{position:absolute;left:48%;top:1110px;white-space:nowrap;background:var(--gold);color:var(--pur);font:1000 50px/1 "Nunito";padding:24px 46px;border-radius:999px;box-shadow:0 10px 0 #a06a10}
+#flash{position:absolute;inset:0;background:#fff4e0;opacity:0;z-index:9}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="%%END%%" data-width="1080" data-height="1920">
+  <audio id="song" src="assets/audio/song.wav" data-start="0" data-duration="%%END%%" data-track-index="0" data-volume="1"></audio>
+  <div id="stage">
+%%VIDEOS%%
+  </div>
+  <div id="vig"></div>
+  <div class="tt" id="t1">%%T1%%</div><div class="tt" id="t2">%%T2%%</div>
+  <div id="end"><img id="cov" src="assets/cover.jpg"/><div id="free">%%BADGE%%</div>
+    <div id="e1">%%ENDL%%</div><div id="e2">%%LINK%%</div></div>
+  <div id="flash"></div>
+</div>
+<script>
+const D = %%DATA%%, END = %%END%%, $ = s => document.querySelector(s);
+const { cl, seg, eo, back, pop, flash } = GS;
+const ENDCARD = Math.max(0, END - 3.4);
+const caps = GS.makeCaptions($('#root'), D.words, { y: 1330, hide: [[ENDCARD, 999]], highlight: D.highlight || [] });
+const CHANGE = D.cuts.filter((c, i) => i && c.clip !== D.cuts[i - 1].clip).map(c => c.t0);
+// punch: consecutive cuts of the same clip alternate framing so the cut still reads on the downbeat
+let run = 0; const PUNCH = D.cuts.map((c, i) => { run = i && c.clip === D.cuts[i - 1].clip ? run + 1 : 0; return run % 2 ? 1.12 : 1.0; });
+function frame(t) {
+  const i = D.cuts.findIndex(c => t >= c.t0 && t < c.t1), k = i < 0 ? D.cuts.length - 1 : i;
+  // kick pulse on every beat: jump up, decay in ~120 ms
+  const lb = D.beats.filter(b => b <= t).pop(), kick = lb === undefined ? 0 : Math.exp(-(t - lb) / 0.12);
+  $('#stage').style.transform = `scale(${PUNCH[k] * (1 + 0.028 * kick)})`;
+  // title: in on the first beat, bounces on every beat, out by the first lyric line change
+  const tIn = seg(t, 0.05, 0.35), tOut = seg(t, 3.9, 4.2);
+  [['#t1', 0], ['#t2', .12]].forEach(([q, d]) => { const u = seg(t, 0.05 + d, 0.4 + d);
+    $(q).style.opacity = (u > 0 ? 1 : 0) * (1 - tOut);
+    $(q).style.transform = `scale(${back(u, 2.4) * (1 + 0.06 * kick)}) rotate(${(q === '#t1' ? -3 : 3) * (1 - eo(u))}deg) translateY(${-tOut * 200}px)`; });
+  caps(t);
+  // end card
+  const e = seg(t, ENDCARD, ENDCARD + .35); $('#end').style.opacity = e;
+  $('#cov').style.transform = `scale(${back(e, 2) * (1 + 0.02 * kick)}) rotate(${(1 - cl(e)) * -8}deg)`;
+  $('#free').style.transform = `scale(${back(seg(t, ENDCARD + .3, ENDCARD + .6), 2.6) * (1 + 0.08 * kick)}) rotate(12deg)`;
+  $('#e1').style.opacity = seg(t, ENDCARD + .5, ENDCARD + .8);
+  { const u = seg(t, ENDCARD + .8, ENDCARD + 1.1); $('#e2').style.opacity = u > 0 ? 1 : 0; $('#e2').style.transform = `translateX(-50%) scale(${back(u, 2.6) * (1 + 0.04 * kick)})`; }
+  $('#flash').style.opacity = flash(t, CHANGE.concat([ENDCARD]), .14) * .55;
+}
+const tl = gsap.timeline({ paused: true }), drv = { t: 0 }; let ready = false;
+document.fonts.ready.then(() => { ready = true; frame(0); });
+tl.fromTo(drv, { t: 0 }, { t: END, duration: END, ease: 'none', onUpdate: () => { if (ready) frame(drv.t); } }, 0);
+window.__timelines = window.__timelines || {}; window.__timelines['main'] = tl;
+</script></body></html>
