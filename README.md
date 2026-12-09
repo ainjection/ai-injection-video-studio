@@ -93,7 +93,9 @@ Copy `book-shorts` along with `beat-music-video`: the music video build reuses t
 
 Several skills here generate images and video through Higgsfield. [Get Higgsfield here](https://higgsfield.ai?fpr=robert-284fc7). New accounts through this link can get a discount.
 
-Affiliate disclosure: this is an affiliate link. We may earn a commission if you sign up, at no extra cost to you.
+The `runpod-h3` skill rents a GPU on RunPod. [Get RunPod here](https://runpod.io?ref=t76nwx23).
+
+Affiliate disclosure: these are affiliate links. We may earn a commission if you sign up, at no extra cost to you.
 
 ## Requirements
 
