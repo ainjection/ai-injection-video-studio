@@ -95,6 +95,8 @@ Several skills here generate images and video through Higgsfield. [Get Higgsfiel
 
 The `runpod-h3` skill rents a GPU on RunPod. [Get RunPod here](https://runpod.io?ref=t76nwx23).
 
+Voiceovers use ElevenLabs. [Get ElevenLabs here](https://try.elevenlabs.io/adatdnwpkcbo).
+
 Affiliate disclosure: these are affiliate links. We may earn a commission if you sign up, at no extra cost to you.
 
 ## Requirements
