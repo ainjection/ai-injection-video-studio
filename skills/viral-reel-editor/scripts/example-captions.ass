@@ -1,0 +1,44 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,Arial Black,118,&H0033B5FF&,&H00141414,&H00000000,1,0,1,9,5,8,40,40,40,1
+Style: Cap,Arial Black,100,&H00FFFFFF,&H00141414,&H00000000,1,0,1,9,4,5,40,40,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.86,Cap,,0,0,0,,{\an5\pos(540,1300)\fad(70,50)\t(0,110,\fscx110\fscy110)\fscx100\fscy100}{\c&H00FFFFFF&}I {\c&H00FFFFFF&}WANT {\c&H00FFFFFF&}TO
+Dialogue: 0,0:00:00.76,0:00:01.30,Cap,,0,0,0,,{\an5\pos(540,1300)\fad(70,50)\t(0,110,\fscx110\fscy110)\fscx100\fscy100}{\c&H00FFFFFF&}SHOW {\c&H00FFFFFF&}YOU {\c&H00FFFFFF&}HOW
+Dialogue: 0,0:00:01.20,0:00:03.04,Cap,,0,0,0,,{\an5\pos(540,1300)\fad(70,50)\t(0,110,\fscx110\fscy110)\fscx100\fscy100}{\c&H00FFFFFF&}TO {\c&H00FFFFFF&}USE {\c&H0033B5FF&}OMNI
+Dialogue: 0,0:00:02.94,0:00:04.24,Cap,,0,0,0,,{\an5\pos(540,1300)\fad(70,50)\t(0,110,\fscx110\fscy110)\fscx100\fscy100}{\c&H00FFFFFF&}CORRECTLY {\c&H00FFFFFF&}USING {\c&H00FFFFFF&}THIS
+Dialogue: 0,0:00:04.14,0:00:05.14,Cap,,0,0,0,,{\an5\pos(540,1300)\fad(70,50)\t(0,110,\fscx110\fscy110)\fscx100\fscy100}{\c&H0033B5FF&}WORKFLOW {\c&H00FFFFFF&}HERE {\c&H00FFFFFF&}THAT
+Dialogue: 0,0:00:05.04,0:00:06.38,Cap,,0,0,0,,{\an5\pos(540,1300)\fad(70,50)\t(0,110,\fscx110\fscy110)\fscx100\fscy100}{\c&H00FFFFFF&}I'M {\c&H00FFFFFF&}USING {\c&H00FFFFFF&}LET
+Dialogue: 0,0:00:06.28,0:00:06.92,Cap,,0,0,0,,{\an5\pos(540,1300)\fad(70,50)\t(0,110,\fscx110\fscy110)\fscx100\fscy100}{\c&H00FFFFFF&}ME {\c&H00FFFFFF&}JUST {\c&H00FFFFFF&}SHOW
+Dialogue: 0,0:00:06.82,0:00:08.04,Cap,,0,0,0,,{\an5\pos(540,1300)\fad(70,50)\t(0,110,\fscx110\fscy110)\fscx100\fscy100}{\c&H00FFFFFF&}YOU, {\c&H00FFFFFF&}I'VE {\c&H00FFFFFF&}CREATED
+Dialogue: 0,0:00:07.94,0:00:10.06,Cap,,0,0,0,,{\an5\pos(540,1300)\fad(70,50)\t(0,110,\fscx110\fscy110)\fscx100\fscy100}{\c&H00FFFFFF&}ALL {\c&H00FFFFFF&}THESE {\c&H00FFFFFF&}FILES
+Dialogue: 0,0:00:09.96,0:00:11.56,Cap,,0,0,0,,{\an5\pos(540,1300)\fad(70,50)\t(0,110,\fscx110\fscy110)\fscx100\fscy100}{\c&H00FFFFFF&}HERE {\c&H00FFFFFF&}WITH {\c&H00FFFFFF&}A
+Dialogue: 0,0:00:11.46,0:00:12.66,Cap,,0,0,0,,{\an5\pos(540,1300)\fad(70,50)\t(0,110,\fscx110\fscy110)\fscx100\fscy100}{\c&H0033B5FF&}CHARACTER {\c&H00FFFFFF&}CALLED {\c&H0033B5FF&}MASCOT
+Dialogue: 0,0:00:12.56,0:00:13.30,Cap,,0,0,0,,{\an5\pos(540,1300)\fad(70,50)\t(0,110,\fscx110\fscy110)\fscx100\fscy100}{\c&H00FFFFFF&}AND {\c&H00FFFFFF&}I'M {\c&H00FFFFFF&}GOING
+Dialogue: 0,0:00:13.20,0:00:14.00,Cap,,0,0,0,,{\an5\pos(540,1300)\fad(70,50)\t(0,110,\fscx110\fscy110)\fscx100\fscy100}{\c&H00FFFFFF&}TO {\c&H0033B5FF&}GENERATE {\c&H00FFFFFF&}AND
+Dialogue: 0,0:00:13.90,0:00:15.56,Cap,,0,0,0,,{\an5\pos(540,1300)\fad(70,50)\t(0,110,\fscx110\fscy110)\fscx100\fscy100}{\c&H0033B5FF&}ANIMATE {\c&H00FFFFFF&}THEM {\c&H00FFFFFF&}HERE'S
+Dialogue: 0,0:00:15.46,0:00:16.22,Cap,,0,0,0,,{\an5\pos(540,1300)\fad(70,50)\t(0,110,\fscx110\fscy110)\fscx100\fscy100}{\c&H00FFFFFF&}THE {\c&H00FFFFFF&}SHEET {\c&H00FFFFFF&}THAT
+Dialogue: 0,0:00:16.12,0:00:17.56,Cap,,0,0,0,,{\an5\pos(540,1300)\fad(70,50)\t(0,110,\fscx110\fscy110)\fscx100\fscy100}{\c&H00FFFFFF&}I {\c&H00FFFFFF&}CREATED {\c&H00FFFFFF&}ON
+Dialogue: 0,0:00:17.46,0:00:18.40,Cap,,0,0,0,,{\an5\pos(540,1300)\fad(70,50)\t(0,110,\fscx110\fscy110)\fscx100\fscy100}{\c&H0033B5FF&}HIGGS {\c&H00FFFFFF&}FIELD
+Dialogue: 0,0:00:18.38,0:00:19.24,Cap,,0,0,0,,{\an5\pos(540,1300)\fad(70,50)\t(0,110,\fscx110\fscy110)\fscx100\fscy100}{\c&H00FFFFFF&}OR {\c&H00FFFFFF&}YOU {\c&H00FFFFFF&}CAN
+Dialogue: 0,0:00:19.14,0:00:19.86,Cap,,0,0,0,,{\an5\pos(540,1300)\fad(70,50)\t(0,110,\fscx110\fscy110)\fscx100\fscy100}{\c&H00FFFFFF&}USE {\c&H00FFFFFF&}ANY {\c&H00FFFFFF&}CHAT
+Dialogue: 0,0:00:19.76,0:00:21.00,Cap,,0,0,0,,{\an5\pos(540,1300)\fad(70,50)\t(0,110,\fscx110\fscy110)\fscx100\fscy100}{\c&H00FFFFFF&}GPT {\c&H00FFFFFF&}OR {\c&H00FFFFFF&}ANYTHING
+Dialogue: 0,0:00:20.90,0:00:22.18,Cap,,0,0,0,,{\an5\pos(540,1300)\fad(70,50)\t(0,110,\fscx110\fscy110)\fscx100\fscy100}{\c&H00FFFFFF&}AND {\c&H00FFFFFF&}IT {\c&H00FFFFFF&}BASICALLY
+Dialogue: 0,0:00:22.08,0:00:22.76,Cap,,0,0,0,,{\an5\pos(540,1300)\fad(70,50)\t(0,110,\fscx110\fscy110)\fscx100\fscy100}{\c&H00FFFFFF&}GIVES {\c&H00FFFFFF&}ME {\c&H00FFFFFF&}A
+Dialogue: 0,0:00:22.66,0:00:23.44,Cap,,0,0,0,,{\an5\pos(540,1300)\fad(70,50)\t(0,110,\fscx110\fscy110)\fscx100\fscy100}{\c&H0033B5FF&}CHARACTER {\c&H00FFFFFF&}WITH {\c&H00FFFFFF&}A
+Dialogue: 0,0:00:23.34,0:00:24.36,Cap,,0,0,0,,{\an5\pos(540,1300)\fad(70,50)\t(0,110,\fscx110\fscy110)\fscx100\fscy100}{\c&H0033B5FF&}REFERENCE
+Dialogue: 0,0:00:24.34,0:00:25.50,Cap,,0,0,0,,{\an5\pos(540,1300)\fad(70,50)\t(0,110,\fscx110\fscy110)\fscx100\fscy100}{\c&H00FFFFFF&}AND {\c&H00FFFFFF&}A {\c&H0033B5FF&}DIRECTION
+Dialogue: 0,0:00:25.40,0:00:25.98,Cap,,0,0,0,,{\an5\pos(540,1300)\fad(70,50)\t(0,110,\fscx110\fscy110)\fscx100\fscy100}{\c&H00FFFFFF&}OF {\c&H00FFFFFF&}WHAT {\c&H00FFFFFF&}IT'S
+Dialogue: 0,0:00:25.88,0:00:27.20,Cap,,0,0,0,,{\an5\pos(540,1300)\fad(70,50)\t(0,110,\fscx110\fscy110)\fscx100\fscy100}{\c&H00FFFFFF&}GOING {\c&H00FFFFFF&}TO {\c&H00FFFFFF&}DO
+Dialogue: 0,0:00:27.18,0:00:28.18,Cap,,0,0,0,,{\an5\pos(540,1300)\fad(70,50)\t(0,110,\fscx110\fscy110)\fscx100\fscy100}{\c&H00FFFFFF&}JUST {\c&H00FFFFFF&}TO {\c&H00FFFFFF&}BUILD
+Dialogue: 0,0:00:28.08,0:00:30.28,Cap,,0,0,0,,{\an5\pos(540,1300)\fad(70,50)\t(0,110,\fscx110\fscy110)\fscx100\fscy100}{\c&H00FFFFFF&}MY {\c&H0033B5FF&}YOUTUBE {\c&H0033B5FF&}CHANNEL
+Dialogue: 0,0:00:30.18,0:00:30.91,Cap,,0,0,0,,{\an5\pos(540,1300)\fad(70,50)\t(0,110,\fscx110\fscy110)\fscx100\fscy100}{\c&H0033B5FF&}MASCOT
+Dialogue: 0,0:00:00.10,0:00:03.40,Title,,0,0,0,,{\an8\pos(540,300)\fad(120,80)\t(0,140,\fscx112\fscy112)\fscx100\fscy100}MAKE CARTOONS\N{\c&H00FFFFFF&}WITH AI

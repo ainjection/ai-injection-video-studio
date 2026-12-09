@@ -1,0 +1,129 @@
+{
+  "_comment": "Prompt pre-flight rules, each one written after a real failed or wasted generation. Each rule has a source note so a stale rule can be traced and deleted. Edit freely: this file is the whole ruleset.",
+  "global": [
+    {
+      "id": "free-claim",
+      "pattern": "\\bfree\\b",
+      "severity": "block",
+      "why": "Copy for a paid product must not call it free.",
+      "fix": "Remove the word, or name the actual price.",
+      "source": "brand copy rule"
+    },
+    {
+      "id": "ken-burns",
+      "pattern": "ken burns|slow zoom (in|out)|gentle zoom",
+      "severity": "block",
+      "why": "Slow Ken Burns zoom reads as cheap and is banned in this video standard.",
+      "fix": "Use a real move (push, whip, cut) or hold the frame still.",
+      "source": "video house rules"
+    },
+    {
+      "id": "white-box-text",
+      "pattern": "text (on|in) a (white|cream) (box|panel|card)|(white|cream) box behind the text",
+      "severity": "block",
+      "why": "No text in white/cream boxes.",
+      "fix": "Put type straight on the footage, or use a dark scrim.",
+      "source": "video house rules"
+    }
+  ],
+  "models": {
+    "seedance": {
+      "match": "seedance",
+      "rules": [
+        {
+          "id": "seedance-nsfw",
+          "pattern": "\\b(impact|bleeds?|climax|gritty|tension)\\b",
+          "severity": "block",
+          "why": "These words trip Seedance's NSFW filter even on architectural prompts with no people. Confirmed combos: 'cut to black on impact', 'lens flare bleeds across' + 'gritty', 'climax', 'swelling tension' + 'gritty realism'.",
+          "fix": "Rephrase without the trigger word — 'cut to black on the beat', 'lens flare sweeps across', 'the peak', 'swelling score'.",
+          "source": "Seedance filter rejections"
+        }
+      ]
+    },
+    "soul": {
+      "match": "soul",
+      "rules": [
+        {
+          "id": "soul-text-in-scene",
+          "pattern": "\\b(signage|sign saying|label|menu|magazine cover|shop name|neon sign|billboard|logo visible|text visible|writing on)\\b",
+          "severity": "block",
+          "why": "Soul garbles glyphs — it produced a tube roundel reading 'Uniferveroved'. Legible text is an instant AI tell.",
+          "fix": "Blur it ('shop fronts blurred', 'platform signage out of focus') or switch to nano_banana_2 / gpt_image_2 if the text genuinely matters. Add real copy in post.",
+          "source": "Soul text test"
+        },
+        {
+          "id": "soul2-medias-varied-scene",
+          "pattern": "medias\\[|reference image|ref image",
+          "severity": "warn",
+          "why": "With soul_2, attaching medias[] hard-locks the reference's COMPOSITION, not just wardrobe — nine varied scene prompts all came back as clones of the same doorstep shot. enhance_prompt cannot be disabled on Soul 2.0.",
+          "fix": "For varied scenes use soul_id ALONE and describe wardrobe in text. Only attach medias[] for a single fixed-composition shot.",
+          "source": "Soul 2.0 reference test"
+        }
+      ]
+    },
+    "kling": {
+      "match": "kling",
+      "rules": [
+        {
+          "id": "kling-sound-off",
+          "pattern": "sound\\s*[:=]\\s*off",
+          "severity": "require",
+          "why": "Persona reels on Kling 3.0 are generated with sound off and scored in the edit.",
+          "fix": "Add sound:off to the generation params.",
+          "source": "persona reel tests"
+        }
+      ]
+    },
+    "flow": {
+      "match": "flow|omni|abra|veo",
+      "rules": [
+        {
+          "id": "veo-quality-banned",
+          "pattern": "veo\\s*3\\.?1?\\s*quality|veo-quality",
+          "severity": "block",
+          "why": "Veo 3.1 Quality costs several times Fast/Lite for a marginal gain; it is not used.",
+          "fix": "Use Veo 3.1 Fast or Lite, or stay on Omni.",
+          "source": "Flow cost review"
+        }
+      ]
+    }
+  },
+  "personas": {
+    "example-persona": {
+      "match": "example-persona",
+      "rules": [
+        {
+          "id": "persona-no-phone",
+          "pattern": "\b(iphone|phone|camera|selfie stick)\b(?![^.]*\bno\b)",
+          "severity": "block",
+          "why": "A visible phone or camera in frame is an instant AI tell for a lifestyle persona.",
+          "fix": "Keep the POV language, drop the device: 'framed slightly off-centre as if shot across the table', 'candid angle'.",
+          "source": "persona image QA"
+        },
+        {
+          "id": "persona-hair-lock",
+          "pattern": "\b(brunette|dark hair|black hair|redhead|ginger)\b",
+          "severity": "block",
+          "why": "Example identity lock: this persona is always blonde. Hair colour drift means a re-render. Replace with your own persona's locked traits.",
+          "fix": "Restate the locked hair colour.",
+          "source": "persona image QA"
+        }
+      ]
+    }
+  },
+  "domains": {
+    "realestate": {
+      "match": "propert|listing|estate|house|bedroom|kitchen",
+      "rules": [
+        {
+          "id": "no-ai-exteriors",
+          "pattern": "\\b(aerial|drone shot of the (house|property)|exterior of the (house|property)|street view)\\b",
+          "severity": "block",
+          "why": "Never AI-generate aerial/area/exterior shots for a real listing — it hallucinates a building that isn't the one being sold. Needs real drone footage.",
+          "fix": "Use the agent's real photos or drone footage. AI is fine for interior morphs, stat reveals and typography.",
+          "source": "property video review"
+        }
+      ]
+    }
+  }
+}

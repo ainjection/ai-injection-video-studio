@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Edit Decision List (EDL) — edit-director",
+  "description": "The approvable edit plan emitted by edit-director. Every edit carries approved:null until the user ticks/crosses it. The milestone-2 renderer applies ONLY edits with approved:true.",
+  "type": "object",
+  "required": ["source", "duration", "generated", "summary", "edits"],
+  "properties": {
+    "source": { "type": "string", "description": "Absolute path to the source video" },
+    "duration": { "type": "number", "description": "Source duration in seconds" },
+    "generated": { "type": "string", "description": "ISO timestamp, stamped by caller (script uses --now)" },
+    "fps": { "type": "number" },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "cuts": { "type": "integer" },
+        "zooms": { "type": "integer" },
+        "broll": { "type": "integer" },
+        "caption_emphasis": { "type": "integer" },
+        "hook_score": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "hook_note": { "type": "string" },
+        "estimated_final_duration": { "type": "number" }
+      }
+    },
+    "edits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "start", "reason", "rule", "auto", "confidence", "approved"],
+        "properties": {
+          "id": { "type": "string", "description": "Stable id e.g. e001" },
+          "type": {
+            "type": "string",
+            "enum": ["cut", "zoom", "broll", "caption_emphasis", "music", "reframe", "hook_fix"]
+          },
+          "start": { "type": "number", "description": "Start time in seconds" },
+          "end": { "type": ["number", "null"], "description": "End time in seconds; null for point edits" },
+          "reason": { "type": "string", "description": "Plain-English why, shown to the user" },
+          "rule": { "type": "string", "description": "Which encoded rule fired (see edit-rules.md)" },
+          "auto": { "type": "boolean", "description": "True = mechanical, safe to auto-apply once approved" },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+          "source_layer": {
+            "type": "string",
+            "enum": ["silence", "loudness", "filler", "gemini", "heuristic"],
+            "description": "Which analysis layer produced this edit"
+          },
+          "params": {
+            "type": "object",
+            "description": "Type-specific. cut:{} | zoom:{scale,focus} | broll:{query,duration} | caption_emphasis:{word,style} | music:{action,level} | reframe:{ratio} | hook_fix:{suggestion}"
+          },
+          "transcript": { "type": "string", "description": "The words spoken across this edit window, for context" },
+          "approved": {
+            "type": ["boolean", "null"],
+            "description": "null = pending review, true = apply, false = reject"
+          }
+        }
+      }
+    }
+  }
+}
